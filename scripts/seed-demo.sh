@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# Seeds the v0 realm (kept live at gno.land/r/<addr>/susucircle). For the
+# current release use seed-demo-v1.sh.
+#
 # Seeds a freshly deployed realm with a demo so visitors see a live pot,
 # a round history and an open circle:
 #
@@ -9,6 +12,7 @@
 # Needs four keys in KEY_HOME: $DEPLOYER plus ama, kofi and esi. The
 # deployer funds the other three from its own faucet balance.
 set -euo pipefail
+VERSION=v0
 source "$(dirname "$0")/env.sh"
 : "${MEMBERS:=ama kofi esi}"
 : "${FUND_EACH:=10000000ugnot}"
