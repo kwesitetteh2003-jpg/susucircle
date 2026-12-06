@@ -1,4 +1,4 @@
-# Shared settings for deploy.sh and seed-demo.sh. Override any of them from
+# Shared settings for deploy.sh and the seed scripts. Override any of them from
 # the environment, e.g. REMOTE=127.0.0.1:26657 CHAIN_ID=dev ./scripts/deploy.sh
 #
 # Keys are NEVER kept in this repository. KEY_HOME points at a gnokey home
@@ -13,13 +13,31 @@
 : "${GAS_FEE:=30000ugnot}"         # onyx-1 charges 1ugnot per 1000 gas wanted
 : "${GAS_WANTED:=30000000}"         # plenty for a call (they use ~1-10M)
 : "${ADDPKG_GAS_FEE:=200000ugnot}"
-: "${ADDPKG_GAS_WANTED:=200000000}" # the realm upload uses ~85M
+: "${ADDPKG_GAS_WANTED:=200000000}" # the v1 realm upload uses ~100M
 : "${TX_PAUSE:=3}"                  # seconds between txs so sequences settle
 : "${MAX_DEPOSIT:=50000000ugnot}" # storage deposit cap (locked, not spent)
 
-PKG_PATH="gno.land/p/${DEPLOYER_ADDR}/susucircle/v0"
-REALM_PATH="gno.land/r/${DEPLOYER_ADDR}/susucircle"
+# VERSION picks which release to deploy or talk to. Deployed code on
+# gno.land is immutable, so each release lives at its own path and older
+# ones stay live:
+#   v0  gno.land/p/<addr>/susucircle/v0  +  gno.land/r/<addr>/susucircle
+#   v1  gno.land/p/<addr>/susucircle/v1  +  gno.land/r/<addr>/susucircle/v1
+: "${VERSION:=v1}"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+case "$VERSION" in
+v0)
+	PKG_PATH="gno.land/p/${DEPLOYER_ADDR}/susucircle/v0"
+	REALM_PATH="gno.land/r/${DEPLOYER_ADDR}/susucircle"
+	PKG_DIR="$ROOT/p/susucircle"
+	REALM_DIR="$ROOT/r/susucircle"
+	;;
+*)
+	PKG_PATH="gno.land/p/${DEPLOYER_ADDR}/susucircle/${VERSION}"
+	REALM_PATH="gno.land/r/${DEPLOYER_ADDR}/susucircle/${VERSION}"
+	PKG_DIR="$ROOT/p/susucircle/${VERSION}"
+	REALM_DIR="$ROOT/r/susucircle/${VERSION}"
+	;;
+esac
 
 # sign runs a gnokey maketx subcommand as key $1, feeding the password from
 # PASS_FILE when one is set (otherwise gnokey prompts).
@@ -73,4 +91,9 @@ wait_until_available() {
 	echo "timed out waiting for $path to be enabled." >&2
 	echo "look it up at https://gpas.latest.testnets.gno.land/?path=$path" >&2
 	return 1
+}
+
+# addr_of prints the address of a key in KEY_HOME.
+addr_of() {
+	gnokey list -home "$KEY_HOME" | sed -n "s/^[0-9]*\. $1 (local) - addr: \(g1[0-9a-z]*\).*/\1/p"
 }
