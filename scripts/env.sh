@@ -48,3 +48,29 @@ call() { # call <key> <func> [send] [args...]
 		sign "$key" call -pkgpath "$REALM_PATH" -func "$fn" "${args[@]}"
 	fi
 }
+
+# wait_until_available polls until a package or realm is enabled on chain.
+# Onyx admits new packages automatically, but there is a short lag after
+# addpkg (usually one or two minutes) before qfile/qrender and calls work.
+wait_until_available() {
+	local kind="$1" path="$2"
+	local deadline=$((SECONDS + ${ADMIT_TIMEOUT:-180}))
+	echo "==> waiting for $path to be enabled (up to ${ADMIT_TIMEOUT:-180}s)"
+	while (( SECONDS < deadline )); do
+		if [ "$kind" = realm ]; then
+			if gnokey query vm/qrender -data "${path}:" -remote "$REMOTE" >/dev/null 2>&1; then
+				echo "==> $path is live"
+				return 0
+			fi
+		else
+			if gnokey query vm/qfile -data "$path" -remote "$REMOTE" >/dev/null 2>&1; then
+				echo "==> $path is live"
+				return 0
+			fi
+		fi
+		sleep 10
+	done
+	echo "timed out waiting for $path to be enabled." >&2
+	echo "look it up at https://gpas.latest.testnets.gno.land/?path=$path" >&2
+	return 1
+}

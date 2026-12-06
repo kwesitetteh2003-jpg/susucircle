@@ -57,7 +57,9 @@ gnokey maketx addpkg -pkgpath gno.land/r/g1zhfyrt7m9zcehhr6peuvnwms5u78gne0udfgx
   -broadcast -chainid onyx-1 -remote https://rpc.latest.testnets.gno.land:443 -home $KEY_HOME deployer
 ```
 
-Onyx checks new packages before enabling them. If a call fails with an admission error, look the path up at the gpas link in the table above.
+Onyx checks new packages before enabling them. A "passed" verdict on gpas is not the same as being callable: there is usually a one- to two-minute wait after `addpkg` before `qfile`, `qrender` and calls work. `scripts/deploy.sh` waits for that enablement (up to 3 minutes) before exiting. If it times out, or a later call fails with an admission error, look the path up at the gpas link in the table above.
+
+This realm was first deployed and seeded on onyx-1 on 6 December 2026 (Africa/Accra). The package landed in block 1673493, the realm in block 1673495; both passed admission and became queryable a couple of minutes later. The demo seed is live at the links in the README.
 
 ## 3. Seed the demo
 
