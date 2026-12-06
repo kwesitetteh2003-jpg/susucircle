@@ -1,0 +1,1 @@
+# Gno workspace root: lets `gno test` and `gno lint` resolve p/ and r/ locally.

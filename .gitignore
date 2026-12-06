@@ -1,0 +1,5 @@
+# never commit keys
+*.key
+*.mnemonic
+/susucircle-keys/
+.gno/
