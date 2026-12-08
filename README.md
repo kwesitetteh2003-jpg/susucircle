@@ -1,12 +1,16 @@
 # 🫙 SusuCircle
 
+> ### ▶ [Watch the 2-minute demo](https://youtu.be/e0QXEcCeYtM)
+
+<a href="https://youtu.be/e0QXEcCeYtM"><img src="https://img.youtube.com/vi/e0QXEcCeYtM/sddefault.jpg" alt="Watch the SusuCircle 2-minute demo on YouTube" width="480"></a>
+
 **Save together, collect in turn.** SusuCircle puts the West African rotating savings circle (the *susu*, *esusu*, *ajo* or *tontine*) on a gno.land realm. The realm takes the place of the cash-holding collector: it holds each round's contributions and pays the whole pot to the right member as soon as the last person pays.
 
-- **Live realm, v1 (onyx-1 testnet):** https://latest.testnets.gno.land/r/g1zhfyrt7m9zcehhr6peuvnwms5u78gne0udfgxz/susucircle/v1
-- **Demo circles:** [a running round](https://latest.testnets.gno.land/r/g1zhfyrt7m9zcehhr6peuvnwms5u78gne0udfgxz/susucircle/v1:c/1) · [a round resolved after a missed deadline](https://latest.testnets.gno.land/r/g1zhfyrt7m9zcehhr6peuvnwms5u78gne0udfgxz/susucircle/v1:c/2) · [an invite-only circle](https://latest.testnets.gno.land/r/g1zhfyrt7m9zcehhr6peuvnwms5u78gne0udfgxz/susucircle/v1:c/3) · [an open circle anyone can join](https://latest.testnets.gno.land/r/g1zhfyrt7m9zcehhr6peuvnwms5u78gne0udfgxz/susucircle/v1:c/4)
-- **A member's reliability page:** https://latest.testnets.gno.land/r/g1zhfyrt7m9zcehhr6peuvnwms5u78gne0udfgxz/susucircle/v1:u/g1jhngwuegp98gdhyrt5tpjhs7a3wee4g7puj9yh
-- **First release, v0 (still live, unchanged):** https://latest.testnets.gno.land/r/g1zhfyrt7m9zcehhr6peuvnwms5u78gne0udfgxz/susucircle
-- **Demo video:** _coming soon (2½ minutes, link added here before submission)_
+- **Live realm, v1 (onyx-1 testnet):** https://onyx.testnets.gno.land/r/g1zhfyrt7m9zcehhr6peuvnwms5u78gne0udfgxz/susucircle/v1
+- **Demo circles:** [a running round](https://onyx.testnets.gno.land/r/g1zhfyrt7m9zcehhr6peuvnwms5u78gne0udfgxz/susucircle/v1:c/1) · [a round resolved after a missed deadline](https://onyx.testnets.gno.land/r/g1zhfyrt7m9zcehhr6peuvnwms5u78gne0udfgxz/susucircle/v1:c/2) · [an invite-only circle](https://onyx.testnets.gno.land/r/g1zhfyrt7m9zcehhr6peuvnwms5u78gne0udfgxz/susucircle/v1:c/3) · [an open circle anyone can join](https://onyx.testnets.gno.land/r/g1zhfyrt7m9zcehhr6peuvnwms5u78gne0udfgxz/susucircle/v1:c/4)
+- **A member's reliability page:** https://onyx.testnets.gno.land/r/g1zhfyrt7m9zcehhr6peuvnwms5u78gne0udfgxz/susucircle/v1:u/g1jhngwuegp98gdhyrt5tpjhs7a3wee4g7puj9yh
+- **First release, v0 (still live, unchanged):** https://onyx.testnets.gno.land/r/g1zhfyrt7m9zcehhr6peuvnwms5u78gne0udfgxz/susucircle
+- **Demo video:** [Watch the 2-minute demo on YouTube](https://youtu.be/e0QXEcCeYtM)
 
 > SusuCircle is an independent community project built for the Gnome Tavern hackathon. It is not affiliated with or endorsed by gno.land or any of its teams. It runs on a testnet with testnet coins only.
 
@@ -89,7 +93,7 @@ Open ──(last seat taken)──▶ Active ──(final payout)──▶ Compl
 
 ### From gnoweb (and Adena)
 
-1. Open the [live realm](https://latest.testnets.gno.land/r/g1zhfyrt7m9zcehhr6peuvnwms5u78gne0udfgxz/susucircle/v1).
+1. Open the [live realm](https://onyx.testnets.gno.land/r/g1zhfyrt7m9zcehhr6peuvnwms5u78gne0udfgxz/susucircle/v1).
 2. Click an action: **Start a circle**, **Take a seat**, or **Pay 1 GNOT for round 2**. Each one is a GnoConnect transaction link, so it opens the realm's Actions page with the function, the arguments and, for deposits, the exact `.send` amount already filled in.
 3. Sign it:
    - **Adena:** Adena understands GnoConnect links. With the wallet set to the onyx-1 network, review the call it prepares and approve it.

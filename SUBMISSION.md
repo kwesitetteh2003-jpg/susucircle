@@ -37,10 +37,10 @@ A susu/tontine savings circle where a gno.land realm, not a person, holds each r
 
 **Links**
 
-- Live realm (v1): https://latest.testnets.gno.land/r/g1zhfyrt7m9zcehhr6peuvnwms5u78gne0udfgxz/susucircle/v1
-- Demo: [running round](https://latest.testnets.gno.land/r/g1zhfyrt7m9zcehhr6peuvnwms5u78gne0udfgxz/susucircle/v1:c/1) · [resolved after a missed deadline](https://latest.testnets.gno.land/r/g1zhfyrt7m9zcehhr6peuvnwms5u78gne0udfgxz/susucircle/v1:c/2) · [invite-only](https://latest.testnets.gno.land/r/g1zhfyrt7m9zcehhr6peuvnwms5u78gne0udfgxz/susucircle/v1:c/3) · [open to join](https://latest.testnets.gno.land/r/g1zhfyrt7m9zcehhr6peuvnwms5u78gne0udfgxz/susucircle/v1:c/4)
-- First release (v0, still live): https://latest.testnets.gno.land/r/g1zhfyrt7m9zcehhr6peuvnwms5u78gne0udfgxz/susucircle
+- Live realm (v1): https://onyx.testnets.gno.land/r/g1zhfyrt7m9zcehhr6peuvnwms5u78gne0udfgxz/susucircle/v1
+- Demo: [running round](https://onyx.testnets.gno.land/r/g1zhfyrt7m9zcehhr6peuvnwms5u78gne0udfgxz/susucircle/v1:c/1) · [resolved after a missed deadline](https://onyx.testnets.gno.land/r/g1zhfyrt7m9zcehhr6peuvnwms5u78gne0udfgxz/susucircle/v1:c/2) · [invite-only](https://onyx.testnets.gno.land/r/g1zhfyrt7m9zcehhr6peuvnwms5u78gne0udfgxz/susucircle/v1:c/3) · [open to join](https://onyx.testnets.gno.land/r/g1zhfyrt7m9zcehhr6peuvnwms5u78gne0udfgxz/susucircle/v1:c/4)
+- First release (v0, still live): https://onyx.testnets.gno.land/r/g1zhfyrt7m9zcehhr6peuvnwms5u78gne0udfgxz/susucircle
 - Repository: https://github.com/kwesitetteh2003-jpg/susucircle
-- Demo video: _add link_
+- Demo video (2 minutes): https://youtu.be/e0QXEcCeYtM
 
 _Independent project. Not affiliated with or endorsed by gno.land._

@@ -1,10 +1,20 @@
-# SusuCircle demo voice-over (about 2:45)
+# SusuCircle demo script (original voice-over plan; the finished 2-minute video is at https://youtu.be/e0QXEcCeYtM)
 
-Record over the live v1 realm: https://latest.testnets.gno.land/r/g1zhfyrt7m9zcehhr6peuvnwms5u78gne0udfgxz/susucircle/v1
+Record over the live v1 realm: https://onyx.testnets.gno.land/r/g1zhfyrt7m9zcehhr6peuvnwms5u78gne0udfgxz/susucircle/v1
 
 Have these tabs ready: the home page, `:c/1`, `:c/2`, `:c/3`, Esi's member page (`:u/g1jhngwuegp98gdhyrt5tpjhs7a3wee4g7puj9yh`) and a terminal.
 
-**Before recording, check `:c/1`.** `scripts/seed-demo-v1.sh` leaves round 2 of "Osu Friends Susu" at **3 of 4 paid**: the deployer, Kofi and Esi have paid, and only **Ama** (seat 2, who collects this round) has not. Her payment on camera completes the round. Do not run any other round-2 deposit first. Have this command ready in the terminal (her key is `ama` in the demo key home):
+**Status: the payment has already happened.** Ama's round-2 deposit on circle 1 ("Osu Friends Susu") was made once, for real, on the onyx-1 testnet on 2026-12-08, and it is the climax of the [2-minute demo video](https://youtu.be/e0QXEcCeYtM):
+
+- Block **1707832**
+- Transaction hash `I8xBN0R5CsiIjECKmljLRxl9WpraZCOnMF/YzUcG8Ak=`
+- In that same transaction the realm paid the whole pot, 4 GNOT, to Ama. The round history on `:c/1` shows it.
+
+Circle 1 is therefore now in **round 3**. The "3 of 4 paid, only Ama left" state described below no longer exists on chain, so the live-payment steps in this script are a record of how the video was made, not something to repeat. **Do not run another deposit on circle 1 to re-create it.**
+
+**For judges who want to try it live:** open [circle 4, "Accra Devs Susu"](https://onyx.testnets.gno.land/r/g1zhfyrt7m9zcehhr6peuvnwms5u78gne0udfgxz/susucircle/v1:c/4). It is open to everyone: take a seat, and once the circle is full and running, pay your round from there. Circle 2 shows a round resolved after a missed deadline, and circle 3 is invite-only.
+
+The command below is kept only as a record of the transaction that was sent:
 
 ```bash
 gnokey maketx call -pkgpath gno.land/r/g1zhfyrt7m9zcehhr6peuvnwms5u78gne0udfgxz/susucircle/v1 \
@@ -12,8 +22,6 @@ gnokey maketx call -pkgpath gno.land/r/g1zhfyrt7m9zcehhr6peuvnwms5u78gne0udfgxz/
   -gas-fee 30000ugnot -gas-wanted 30000000 -max-deposit 50000000ugnot \
   -broadcast -chainid onyx-1 -remote https://rpc.latest.testnets.gno.land:443 -home $KEY_HOME ama
 ```
-
-If you need a second take after Ama has paid, round 3 of circle 1 needs all four members again; use circle 4 ("Accra Devs Susu") for a fresh take instead, or re-run the seed on a new realm path.
 
 ---
 
@@ -33,7 +41,7 @@ If you need a second take after Ama has paid, round 3 of circle 1 needs all four
 
 > Four members, one GNOT each per round, thirty days to pay each round. Round one already paid out four GNOT to the organiser, with the block number. In round two, three of four have paid. Ama, in seat two, is the only one left, and she's the one who collects. Every member also carries a reliability score.
 
-**[1:10 to 1:35] Click "Pay 1 GNOT for round 2" to show the Actions page, then switch to the terminal and run Ama's deposit**
+**[1:10 to 1:35] Click "Pay 1 GNOT for round 2" to show the Actions page, then switch to the terminal. This is the moment of the one real transaction described above (block 1707832); it has already been broadcast, so do not run it again.**
 
 > Paying is one call with exactly the contribution attached. Wrong amounts, double payments and outsiders are refused. Ama pays the last share...
 
